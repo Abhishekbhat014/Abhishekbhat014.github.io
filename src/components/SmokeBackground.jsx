@@ -50,6 +50,7 @@ class Renderer {
     this.fs = null;
     this.buffer = null;
     this.color = [0.5, 0.5, 0.5]; // Default to gray
+    if (!this.gl) return;
     this.setup(fragmentSource);
     this.init();
   }
@@ -151,6 +152,7 @@ export const SmokeBackground = ({ smokeColor = "#FF5722" }) => {
     if (!canvasRef.current) return;
     const canvas = canvasRef.current;
     const renderer = new Renderer(canvas, fragmentShaderSource);
+    if (!renderer.gl) return;
     rendererRef.current = renderer;
     
     const handleResize = () => renderer.updateScale();
@@ -202,7 +204,7 @@ export const SmokeBackground = ({ smokeColor = "#FF5722" }) => {
   }, [smokeColor]);
 
   return (
-    <div className="bg-canvas-container">
+    <div className="bg-canvas-container hero-static-bg" aria-hidden="true">
       <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
     </div>
   );

@@ -8,7 +8,7 @@ import { ScrollReveal } from './ui/ScrollReveal';
 import devPhoto1 from '../assets/DevPhotoFirst.jpeg';
 import devPhoto2 from '../assets/DevPhotoSecond.jpeg';
 
-export const Hero = ({ theme }) => {
+export const Hero = ({ theme, enhancedMotion }) => {
   const { name, tagline, shortBio, longBio, email, socialLinks } = portfolioConfig.personalInfo;
   const smokeColor = theme === 'dark' ? '#ff5722' : '#ffb74d';
 
@@ -17,14 +17,18 @@ export const Hero = ({ theme }) => {
     if (el) {
       window.scrollTo({
         top: el.offsetTop - 70,
-        behavior: 'smooth',
+        behavior: enhancedMotion ? 'smooth' : 'instant',
       });
     }
   };
 
   return (
     <section id="hero" className="section hero-section">
-      <SmokeBackground smokeColor={smokeColor} />
+      {enhancedMotion ? (
+        <SmokeBackground smokeColor={smokeColor} />
+      ) : (
+        <div className="bg-canvas-container hero-static-bg" aria-hidden="true" />
+      )}
       {/* Dynamic Background Blurs */}
       <div className="glowing-bg hero-glow-1"></div>
       <div className="glowing-bg-secondary hero-glow-2"></div>
@@ -39,9 +43,13 @@ export const Hero = ({ theme }) => {
           <h1 className="hero-title">
             Building software that <br/><span className="highlight-text">solves real-world problems.</span>
           </h1>
-          <ScrollReveal size="lg" variant="muted" containerClassName="hero-description" align="left">
-            {shortBio}
-          </ScrollReveal>
+          {enhancedMotion ? (
+            <ScrollReveal size="lg" variant="muted" containerClassName="hero-description" align="left">
+              {shortBio}
+            </ScrollReveal>
+          ) : (
+            <p className="hero-description">{shortBio}</p>
+          )}
 
           <div className="hero-actions">
             <button onClick={() => handleCTA('works')} className="btn btn-primary">
@@ -83,7 +91,7 @@ export const Hero = ({ theme }) => {
             avatarUrl={devPhoto1}
             backAvatarUrl={devPhoto2}
             showUserInfo={false}
-            enableTilt={true}
+            enableTilt={enhancedMotion}
             enableMobileTilt={false}
             onContactClick={() => handleCTA('get-in-touch')}
             behindGlowEnabled={true}
@@ -103,6 +111,12 @@ export const Hero = ({ theme }) => {
     padding-top: 100px;
     padding-bottom: 120px; /* Clear separation from next section */
     overflow: hidden;
+  }
+  .hero-static-bg {
+    background:
+      radial-gradient(ellipse at 78% 30%, rgba(249, 115, 22, 0.24), transparent 58%),
+      radial-gradient(ellipse at 12% 82%, rgba(234, 88, 12, 0.12), transparent 60%),
+      #09090b;
   }
   .hero-glow-1 { top: 10%; left: -5%; }
   .hero-glow-2 { bottom: 10%; right: 5%; }

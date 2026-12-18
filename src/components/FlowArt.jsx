@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -37,21 +37,12 @@ const FlowArt = ({
   children,
   className,
   'aria-label': ariaLabel = 'Story scroll',
+  enhancedMotion = true,
 }) => {
   const containerRef = useRef(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReducedMotion(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-
   useGSAP(
     () => {
-      if (!containerRef.current || reducedMotion) return;
+      if (!containerRef.current || !enhancedMotion) return;
 
       const sections = Array.from(
         containerRef.current.querySelectorAll('[data-flow-section]'),
@@ -170,7 +161,7 @@ const FlowArt = ({
         clickHandlers.forEach(({ dot, handler }) => dot.removeEventListener('click', handler));
       };
     },
-    { scope: containerRef, dependencies: [React.Children.count(children), reducedMotion] },
+    { scope: containerRef, dependencies: [React.Children.count(children), enhancedMotion], revertOnUpdate: true },
   );
 
   return (

@@ -15,10 +15,14 @@ const getCategoryIcon = (title) => {
   return <Settings className="category-icon" size={20} />;
 };
 
-export const TechStack = () => {
+export const TechStack = ({ enhancedMotion }) => {
   return (
     <section id="tech-stack" className="section tech-stack-section">
-      <AsciiWave className="tech-ascii-bg" color="#f97316" speed={0.8} />
+      {enhancedMotion ? (
+        <AsciiWave className="tech-ascii-bg" color="#f97316" speed={0.8} />
+      ) : (
+        <div className="tech-static-bg" aria-hidden="true" />
+      )}
       
       <div className="container relative-z">
         <h2 className="section-title" style={{ background: 'none', WebkitBackgroundClip: 'initial', WebkitTextFillColor: 'initial' }}>
@@ -65,6 +69,12 @@ export const TechStack = () => {
           z-index: 0;
           pointer-events: none;
           opacity: 0.18; /* Increased visibility */
+        }
+        .tech-static-bg {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background: radial-gradient(ellipse at 50% 100%, rgba(249, 115, 22, 0.08), transparent 60%);
         }
         .relative-z {
           position: relative;

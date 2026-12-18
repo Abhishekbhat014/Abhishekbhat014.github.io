@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import Lenis from 'lenis';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -18,7 +18,23 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Reserve scroll-synced motion for wide, pointer-driven screens.
+const ENHANCED_MOTION_QUERY =
+  '(min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+
+const getEnhancedMotion = () => window.matchMedia(ENHANCED_MOTION_QUERY).matches;
+const subscribeToEnhancedMotion = (listener) => {
+  const query = window.matchMedia(ENHANCED_MOTION_QUERY);
+  query.addEventListener('change', listener);
+  return () => query.removeEventListener('change', listener);
+};
+
 function App() {
+  const enhancedMotion = useSyncExternalStore(
+    subscribeToEnhancedMotion,
+    getEnhancedMotion,
+    () => false,
+  );
   const [activeBlog, setActiveBlog] = useState(null);
 
   // Scroll to top when activeBlog changes
@@ -32,8 +48,9 @@ function App() {
     return savedTheme === 'light' ? 'light' : 'dark';
   });
 
-  // Initialize global smooth scrolling with Lenis
+  // Touchscreens and reduced-motion users keep native scrolling.
   useEffect(() => {
+    if (!enhancedMotion) return;
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -54,7 +71,7 @@ function App() {
       lenis.destroy();
       gsap.ticker.remove(raf);
     };
-  }, []);
+  }, [enhancedMotion]);
 
   // Disable right-click (context menu) globally
   useEffect(() => {
@@ -85,10 +102,10 @@ function App() {
           <BlogPostDetail blog={activeBlog} onBack={() => setActiveBlog(null)} />
         ) : (
           <>
-            <Hero theme={theme} />
-            <Journey />
-            <Experience />
-            <TechStack />
+            <Hero theme={theme} enhancedMotion={enhancedMotion} />
+            <Journey enhancedMotion={enhancedMotion} />
+            <Experience enhancedMotion={enhancedMotion} />
+            <TechStack enhancedMotion={enhancedMotion} />
             <Education />
             <Projects />
             <Blogs onSelectBlog={setActiveBlog} />

@@ -4,7 +4,7 @@ import { portfolioConfig } from '../config/portfolioConfig';
 import { ScrollTimeline } from './ui/ScrollTimeline';
 import { FramedText } from './ui/FramedText';
 
-export const Experience = () => {
+export const Experience = ({ enhancedMotion }) => {
   const experiences = portfolioConfig.experiences;
 
   const timelineEvents = experiences.map(exp => ({
@@ -42,8 +42,9 @@ export const Experience = () => {
               cardAlignment="alternating"
               cardVariant="elevated"
               cardEffect="shadow"
-              revealAnimation="slide"
-              progressIndicator={true}
+              revealAnimation={enhancedMotion ? "slide" : "none"}
+              progressIndicator={enhancedMotion}
+              parallaxIntensity={enhancedMotion ? 0.15 : 0}
               connectorStyle="line"
               dateFormat="badge"
             />

@@ -49,6 +49,7 @@ export const ScrollTimeline = ({
 }) => {
   const scrollRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const animated = revealAnimation !== "none";
   const timelineRefs = useRef([]);
 
   const { scrollYProgress } = useScroll({
@@ -70,6 +71,7 @@ export const ScrollTimeline = ({
   );
 
   useEffect(() => {
+    if (!animated) return;
     const unsubscribe = scrollYProgress.on("change", (v) => {
       const newIndex = Math.floor(v * events.length);
       if (
@@ -81,7 +83,7 @@ export const ScrollTimeline = ({
       }
     });
     return () => unsubscribe();
-  }, [scrollYProgress, events.length, activeIndex]);
+  }, [animated, scrollYProgress, events.length, activeIndex]);
 
   const getCardVariants = (index) => {
     const baseDelay =
@@ -533,7 +535,7 @@ export const ScrollTimeline = ({
 
           <div className="st-events-list">
             {events.map((event, index) => {
-              const isEventActive = index <= activeIndex;
+              const isEventActive = animated && index <= activeIndex;
 
               return (
                 <div
@@ -584,10 +586,10 @@ export const ScrollTimeline = ({
                   {/* Timeline Event Card */}
                   <motion.div
                     className={getCardClasses(index)}
-                    variants={getCardVariants(index)}
-                    initial="initial"
-                    whileInView="whileInView"
-                    viewport={{ once: false, margin: "-80px" }}
+                    variants={animated ? getCardVariants(index) : undefined}
+                    initial={animated ? "initial" : false}
+                    whileInView={animated ? "whileInView" : undefined}
+                    viewport={animated ? { once: false, margin: "-80px" } : undefined}
                     style={parallaxIntensity > 0 ? { y: yOffset } : undefined}
                   >
                     <Card>

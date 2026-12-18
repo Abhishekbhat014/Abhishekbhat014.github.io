@@ -4,12 +4,12 @@ import { portfolioConfig } from '../config/portfolioConfig';
 import { BookOpen, Code, Compass, Award } from 'lucide-react';
 import { FramedText } from './ui/FramedText';
 
-export const Journey = () => {
+export const Journey = ({ enhancedMotion }) => {
   const { longBio } = portfolioConfig.personalInfo;
 
   return (
     <div id="journey" className="journey-wrapper">
-      <FlowArt>
+      <FlowArt enhancedMotion={enhancedMotion}>
         {/* Slide 1: Introduction */}
         <FlowSection className="journey-slide slide-1">
           <div className="slide-glow glow-orange"></div>
