@@ -18,6 +18,7 @@ export const portfolioConfig = {
       title: "Mobile",
       skills: [
         { name: "Flutter", level: 95 },
+        { name: "Framework7" },
         { name: "Dart", level: 95 },
         { name: "Android", level: 88 }
       ]
@@ -26,6 +27,7 @@ export const portfolioConfig = {
       title: "Web",
       skills: [
         { name: "React", level: 90 },
+        { name: "Next.js" },
         { name: "JavaScript", level: 85 },
         { name: "HTML", level: 90 },
         { name: "CSS", level: 85 }
@@ -145,6 +147,18 @@ export const portfolioConfig = {
     }
   ],
   experiences: [
+    {
+      id: "exp-aashadhi-ventures",
+      role: "Software Developer (Full Stack)",
+      company: "Aashadhi Ventures",
+      location: "Kudal, Maharashtra",
+      period: "Nov 2026 - Present",
+      current: true,
+      description: [
+        "Build mobile applications with Flutter and Framework7, working across the frontend and backend.",
+        "Turn product ideas from company leadership into requirements and working app features."
+      ]
+    },
     {
       id: "exp-regenboog",
       role: "Software Development Intern",
